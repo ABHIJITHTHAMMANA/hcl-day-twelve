@@ -1,0 +1,48 @@
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+  <div class="container">
+    <a class="navbar-brand fw-bold" [routerLink]="auth.dashboardFor(auth.role())">Employee Management</a>
+
+    <button
+      class="navbar-toggler"
+      type="button"
+      aria-label="Toggle navigation"
+      [attr.aria-expanded]="menuOpen()"
+      (click)="toggleMenu()"
+    >
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" [class.show]="menuOpen()">
+      <!-- Links depend on the role of the logged-in user -->
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <ng-container *ngIf="auth.role() === 'ADMIN'">
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/admin/dashboard" routerLinkActive="active">Admin Dashboard</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/admin/employees" routerLinkActive="active">Employees</a>
+          </li>
+        </ng-container>
+
+        <li class="nav-item" *ngIf="auth.role() === 'EMPLOYEE'">
+          <a class="nav-link" routerLink="/employee/dashboard" routerLinkActive="active">My Dashboard</a>
+        </li>
+      </ul>
+
+      <!-- Login or Logout, depending on authentication -->
+      <div class="d-flex align-items-center gap-2">
+        <ng-container *ngIf="auth.currentUser() as user; else loggedOut">
+          <span class="navbar-text text-light">
+            {{ user.name }}
+            <span class="badge text-bg-info ms-1">{{ user.role }}</span>
+          </span>
+          <button type="button" class="btn btn-outline-light btn-sm" (click)="logout()">Logout</button>
+        </ng-container>
+
+        <ng-template #loggedOut>
+          <a class="btn btn-primary btn-sm" routerLink="/login">Login</a>
+        </ng-template>
+      </div>
+    </div>
+  </div>
+</nav>

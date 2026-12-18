@@ -1,0 +1,65 @@
+<div class="mb-4">
+  <h1 class="h3 mb-1">Welcome, {{ auth.currentUser()?.name }}!</h1>
+  <p class="text-muted mb-0">This is your employee dashboard.</p>
+</div>
+
+<div class="row g-4">
+  <!-- Profile -->
+  <div class="col-lg-4">
+    <div class="card shadow-sm h-100">
+      <div class="card-header bg-white"><h2 class="h5 mb-0">My Profile</h2></div>
+      <div class="card-body">
+        <dl class="row mb-0" *ngIf="profile() as p; else noProfile">
+          <dt class="col-5">Employee ID</dt><dd class="col-7">{{ p.id }}</dd>
+          <dt class="col-5">Name</dt><dd class="col-7">{{ p.name }}</dd>
+          <dt class="col-5">Email</dt><dd class="col-7 text-break">{{ p.email }}</dd>
+          <dt class="col-5">Department</dt><dd class="col-7">{{ p.department }}</dd>
+          <dt class="col-5">Designation</dt><dd class="col-7">{{ p.designation }}</dd>
+          <dt class="col-5">Phone</dt><dd class="col-7">{{ p.phone }}</dd>
+          <dt class="col-5">Joined</dt><dd class="col-7">{{ p.joiningDate }}</dd>
+        </dl>
+        <ng-template #noProfile>
+          <p class="text-muted mb-0">No profile record was found for your account.</p>
+        </ng-template>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tasks -->
+  <div class="col-lg-8">
+    <div class="card shadow-sm h-100">
+      <div class="card-header bg-white"><h2 class="h5 mb-0">My Assigned Tasks</h2></div>
+      <div class="table-responsive">
+        <table class="table align-middle mb-0">
+          <thead class="table-light">
+            <tr>
+              <th scope="col">#</th>
+              <th scope="col">Task</th>
+              <th scope="col">Due Date</th>
+              <th scope="col">Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let task of tasks(); let i = index">
+              <td>{{ i + 1 }}</td>
+              <td>{{ task.title }}</td>
+              <td>{{ task.dueDate }}</td>
+              <td>
+                <!-- ngSwitch picks the badge from the task status -->
+                <ng-container [ngSwitch]="task.status">
+                  <span *ngSwitchCase="'Pending'" class="badge text-bg-warning">Pending</span>
+                  <span *ngSwitchCase="'In Progress'" class="badge text-bg-primary">In Progress</span>
+                  <span *ngSwitchCase="'Completed'" class="badge text-bg-success">Completed</span>
+                  <span *ngSwitchDefault class="badge text-bg-secondary">Unknown</span>
+                </ng-container>
+              </td>
+            </tr>
+            <tr *ngIf="tasks().length === 0">
+              <td colspan="4" class="text-center text-muted py-4">No tasks assigned.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
